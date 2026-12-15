@@ -9,43 +9,36 @@ export const metadata: Metadata = {
 
 export default function FaqPage() {
   return (
-    <div className="bg-white text-slate-700">
+    <main>
       {/* 標題 */}
-      <section className="bg-gradient-to-b from-teal-50 to-white">
-        <div className="mx-auto max-w-3xl px-6 py-16 text-center md:py-20">
-          <p className="mb-4 inline-block rounded-full bg-white px-4 py-1 text-sm font-medium text-teal-700 shadow-sm">
-            FAQ
+      <section className="border-b border-line">
+        <div className="mx-auto max-w-3xl px-5 py-12 sm:px-6 md:py-16">
+          <p className="flex items-center gap-3 text-sm text-clay">
+            <span className="h-px w-8 bg-clay/50" />
+            常見問題 FAQ
           </p>
-          <h1 className="text-3xl font-bold leading-tight text-slate-800 md:text-4xl">
+          <h1 className="mt-4 font-serif text-3xl font-bold leading-snug text-ink md:text-4xl">
             大家最常問的長照問題
           </h1>
-          <p className="mt-4 leading-7 text-slate-600">
-            整理民眾最常詢問的 5 個問題，點選問題即可查看解答。
-          </p>
+          <p className="mt-3 leading-7">整理民眾最常詢問的 5 個問題，點選問題即可查看解答。</p>
         </div>
       </section>
 
       {/* 問答列表 */}
-      <section className="mx-auto max-w-3xl px-6 pb-16">
-        <div className="space-y-4">
+      <section className="mx-auto max-w-3xl px-5 py-10 sm:px-6 md:py-14">
+        <div className="divide-y divide-dashed divide-line rounded-xl border border-line bg-paper">
           {faqs.map((f, i) => (
-            <details
-              key={f.q}
-              className="group rounded-2xl border border-slate-200 bg-white shadow-sm transition-colors open:border-teal-200 open:bg-teal-50/40"
-              open={i === 0}
-            >
-              <summary className="flex cursor-pointer list-none items-center gap-4 px-6 py-5 [&::-webkit-details-marker]:hidden">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-500 font-bold text-white">
-                  Q
+            <details key={f.q} className="group" open={i === 0}>
+              <summary className="flex cursor-pointer list-none items-start gap-3 px-5 py-5 sm:gap-4 sm:px-7 sm:py-6 [&::-webkit-details-marker]:hidden">
+                <span className="w-9 shrink-0 font-serif text-lg font-bold leading-7 text-honey-dark">Q{i + 1}</span>
+                <span className="flex-1 font-serif text-lg font-bold leading-7 text-ink group-hover:text-clay">
+                  {f.q}
                 </span>
-                <span className="flex-1 text-lg font-semibold text-slate-800">{f.q}</span>
-                <span className="text-2xl text-teal-500 transition-transform group-open:rotate-45">+</span>
+                <span className="mt-0.5 text-xl leading-6 text-clay transition-transform group-open:rotate-45">+</span>
               </summary>
-              <div className="flex gap-4 px-6 pb-6">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-orange-100 font-bold text-orange-600">
-                  A
-                </span>
-                <div className="space-y-3 leading-7 text-slate-600">
+              <div className="flex gap-3 px-5 pb-6 sm:gap-4 sm:px-7 sm:pb-7">
+                <span className="w-9 shrink-0 font-serif text-lg font-bold leading-7 text-clay">A</span>
+                <div className="space-y-3 leading-8">
                   {f.a.map((p) => (
                     <p key={p}>{p}</p>
                   ))}
@@ -55,25 +48,25 @@ export default function FaqPage() {
           ))}
         </div>
 
-        <p className="mt-6 text-center text-xs leading-5 text-slate-400">
+        <p className="mt-5 text-xs leading-5 text-muted">
           以上內容整理自公開資訊，實際補助與申請規定請以衛生福利部及各縣市政府公告為準。
         </p>
 
         {/* 延伸行動 */}
-        <div className="mt-12 rounded-3xl bg-gradient-to-r from-teal-500 to-sky-500 px-8 py-10 text-center text-white">
-          <h2 className="text-2xl font-bold">還有其他問題嗎？</h2>
-          <p className="mt-2 text-teal-50">撥打長照專線 1966，或先用小測驗看看適合的服務</p>
-          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div className="mt-10 rounded-xl bg-clay px-6 py-8 text-cream sm:px-8 md:mt-12">
+          <h2 className="font-serif text-2xl font-bold">還有其他問題嗎？</h2>
+          <p className="mt-2 text-cream/85">撥打長照專線 1966，或先用小測驗看看適合的服務。</p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <a
               href="tel:1966"
-              className="w-full rounded-full bg-white px-8 py-3 font-semibold text-teal-700 transition-colors hover:bg-teal-50 sm:w-auto"
+              className="rounded-lg bg-cream px-7 py-3.5 text-center font-medium text-clay-dark transition-colors hover:bg-paper"
             >
               撥打 1966
             </a>
-            <ServiceQuiz className="w-full rounded-full bg-orange-400 px-8 py-3 font-semibold text-white transition-colors hover:bg-orange-500 sm:w-auto" />
+            <ServiceQuiz className="rounded-lg border border-cream/60 px-7 py-3.5 font-medium text-cream transition-colors hover:bg-cream/10" />
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }

@@ -35,33 +35,34 @@ const updates = [
 
 export default function UpdatesPage() {
   return (
-    <div className="bg-white text-slate-700">
+    <main>
       {/* 標題 */}
-      <section className="bg-gradient-to-b from-teal-50 to-white">
-        <div className="mx-auto max-w-3xl px-6 py-16 text-center md:py-20">
-          <p className="mb-4 inline-block rounded-full bg-white px-4 py-1 text-sm font-medium text-teal-700 shadow-sm">
+      <section className="border-b border-line">
+        <div className="mx-auto max-w-3xl px-5 py-12 sm:px-6 md:py-16">
+          <p className="flex items-center gap-3 text-sm text-clay">
+            <span className="h-px w-8 bg-clay/50" />
             3.0 新制
           </p>
-          <h1 className="text-3xl font-bold leading-tight text-slate-800 md:text-4xl">
+          <h1 className="mt-4 font-serif text-3xl font-bold leading-snug text-ink md:text-4xl">
             分階段上路的新措施
           </h1>
-          <p className="mt-4 leading-7 text-slate-600">
-            長照 3.0 的服務調整分階段實施，以下整理目前公布的重點。
-          </p>
+          <p className="mt-3 leading-7">長照 3.0 的服務調整分階段實施，以下整理目前公布的重點。</p>
         </div>
       </section>
 
       {/* 時間軸 */}
-      <section className="mx-auto max-w-3xl px-6 pb-16">
-        <ol className="relative ml-2 border-l-2 border-teal-100">
+      <section className="mx-auto max-w-3xl px-5 py-10 sm:px-6 md:py-14">
+        <ol className="relative ml-2 border-l-2 border-dashed border-clay/30">
           {updates.map((u) => (
-            <li key={u.date} className="mb-10 ml-8 last:mb-0">
-              <span className="absolute -left-[9px] mt-1.5 h-4 w-4 rounded-full border-4 border-white bg-teal-500 shadow" />
-              <h2 className="text-lg font-semibold text-teal-700">{u.date}</h2>
-              <ul className="mt-3 space-y-2 rounded-2xl border border-slate-100 bg-slate-50 p-5">
+            <li key={u.date} className="mb-9 ml-6 last:mb-0 sm:mb-11 sm:ml-8">
+              <span className="absolute -left-[9px] mt-1.5 h-4 w-4 rounded-full border-[3px] border-cream bg-clay" />
+              <h2 className="font-serif text-xl font-bold text-ink">{u.date}</h2>
+              <ul className="mt-3 divide-y divide-dashed divide-line rounded-xl border border-line bg-paper px-4 sm:px-5">
                 {u.items.map((item) => (
-                  <li key={item} className="flex gap-2 leading-7 text-slate-600">
-                    <span className="text-teal-500">✓</span>
+                  <li key={item} className="flex gap-3 py-3 leading-7">
+                    <svg className="mt-1.5 h-4 w-4 shrink-0 text-sage" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="M4 10.5l4 4 8-9" />
+                    </svg>
                     {item}
                   </li>
                 ))}
@@ -70,19 +71,17 @@ export default function UpdatesPage() {
           ))}
         </ol>
 
-        <p className="mt-10 text-center text-xs leading-5 text-slate-400">
+        <p className="mt-10 text-xs leading-5 text-muted">
           以上內容整理自衛生福利部公告與新聞報導，實際實施內容請以衛生福利部公告為準。
         </p>
 
-        <div className="mt-8 text-center">
-          <Link
-            href="/#services"
-            className="inline-block rounded-full border border-teal-200 bg-white px-8 py-3 font-semibold text-teal-700 transition-colors hover:bg-teal-50"
-          >
-            ← 回首頁查看服務項目
-          </Link>
-        </div>
+        <Link
+          href="/#services"
+          className="mt-6 inline-block font-medium text-clay underline decoration-clay/30 decoration-2 underline-offset-[6px] hover:decoration-clay"
+        >
+          ← 回首頁查看服務項目
+        </Link>
       </section>
-    </div>
+    </main>
   );
 }

@@ -106,47 +106,47 @@ const questions: Question[] = [
 /** 依序排列也代表同分時的優先順序：越前面越基本、越需要先處理 */
 const serviceInfo: Record<ServiceKey, { icon: string; title: string; desc: string }> = {
   homeCare: {
-    icon: "🏠",
+    icon: "照",
     title: "居家照顧服務",
     desc: "照顧服務員到府協助洗澡、進食、翻身、如廁等身體照顧。",
   },
   rehab: {
-    icon: "💪",
+    icon: "能",
     title: "專業服務（復能）",
     desc: "由物理、職能治療師或護理師到府指導，幫助恢復自己生活的能力。",
   },
   dementia: {
-    icon: "🧠",
+    icon: "憶",
     title: "失智照護服務",
     desc: "失智共同照護中心協助確診與個案管理，社區據點提供認知促進活動。",
   },
   dayCare: {
-    icon: "☀️",
+    icon: "日",
     title: "日間照顧／家庭托顧",
     desc: "白天到日照中心或托顧家庭，有人陪伴照顧、參加活動，晚上再回家。",
   },
   respite: {
-    icon: "🌿",
+    icon: "息",
     title: "喘息服務",
     desc: "由專業人員短期代替家人照顧，讓主要照顧者可以好好休息。",
   },
   assistive: {
-    icon: "🦽",
+    icon: "具",
     title: "輔具及居家無障礙",
     desc: "補助購買或租賃輔具，以及扶手、斜坡道等居家環境改善。",
   },
   nutrition: {
-    icon: "🍱",
+    icon: "食",
     title: "營養照護",
     desc: "由營養師提供飲食與吞嚥的專業指導，改善營養狀況。",
   },
   transport: {
-    icon: "🚐",
+    icon: "送",
     title: "交通接送服務",
     desc: "協助往返醫院就醫、復健，減少家人請假接送的負擔。",
   },
   community: {
-    icon: "🌱",
+    icon: "社",
     title: "社區預防照顧",
     desc: "到社區關懷據點或巷弄長照站參加活動，預防及延緩失能。",
   },
@@ -155,9 +155,9 @@ const serviceInfo: Record<ServiceKey, { icon: string; title: string; desc: strin
 const serviceOrder = Object.keys(serviceInfo) as ServiceKey[];
 
 const tiers = [
-  { min: 4, label: "優先使用", badge: "bg-orange-100 text-orange-700", ring: "border-orange-200 bg-orange-50/60" },
-  { min: 2, label: "建議使用", badge: "bg-teal-100 text-teal-700", ring: "border-teal-100 bg-teal-50/40" },
-  { min: 0, label: "可以考慮", badge: "bg-slate-200 text-slate-600", ring: "border-slate-100 bg-slate-50" },
+  { min: 4, label: "優先使用", badge: "bg-clay text-cream", ring: "border-clay/40 bg-clay-soft/50", mark: "bg-clay-soft text-clay" },
+  { min: 2, label: "建議使用", badge: "bg-honey-soft text-honey-dark", ring: "border-line bg-paper", mark: "bg-honey-soft text-honey-dark" },
+  { min: 0, label: "可以考慮", badge: "bg-sand text-muted", ring: "border-line bg-paper", mark: "bg-sage-soft text-sage" },
 ];
 
 const tierOf = (score: number) => tiers.find((t) => score >= t.min)!;
@@ -241,55 +241,55 @@ export default function ServiceQuiz({ className }: { className?: string }) {
         onClick={start}
         className={
           className ??
-          "rounded-full bg-orange-400 px-8 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-orange-500"
+          "rounded-lg bg-clay px-7 py-3.5 font-medium text-cream transition-colors hover:bg-clay-dark"
         }
       >
-        🧭 測一測適合的長照服務
+        測一測適合的長照服務
       </button>
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 p-0 sm:items-center sm:p-6"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50 p-0 sm:items-center sm:p-6"
           onClick={() => setOpen(false)}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-label="長照服務小測驗"
-            className="flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl bg-white text-left shadow-xl sm:rounded-3xl"
+            className="flex max-h-[90dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl bg-cream text-left shadow-xl sm:rounded-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* 標題列與進度 */}
-            <div className="border-b border-slate-100 px-6 pt-5 pb-4">
+            <div className="border-b border-line px-5 pt-4 pb-4 sm:px-6 sm:pt-5">
               <div className="flex items-center justify-between">
-                <p className="text-sm font-semibold text-teal-700">
+                <p className="text-sm font-medium text-clay">
                   {finished ? "測驗結果" : `第 ${step + 1} / ${questions.length} 題`}
                 </p>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-muted hover:bg-sand hover:text-ink"
                   aria-label="關閉"
                 >
                   ✕
                 </button>
               </div>
-              <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100">
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-sand">
                 <div
-                  className="h-full rounded-full bg-teal-500 transition-all duration-300"
+                  className="h-full rounded-full bg-clay transition-all duration-300"
                   style={{ width: `${(Math.min(step, questions.length) / questions.length) * 100}%` }}
                 />
               </div>
             </div>
 
-            <div className="overflow-y-auto px-6 py-6">
+            <div className="overflow-y-auto px-5 py-5 sm:px-6 sm:py-6">
               {!finished ? (
                 <>
-                  <h3 className="text-xl font-bold leading-8 text-slate-800">
+                  <h3 className="font-serif text-xl font-bold leading-8 text-ink">
                     {questions[step].title}
                   </h3>
                   {questions[step].hint && (
-                    <p className="mt-2 text-sm text-slate-500">{questions[step].hint}</p>
+                    <p className="mt-2 text-sm text-muted">{questions[step].hint}</p>
                   )}
                   <div className="mt-6 space-y-3">
                     {questions[step].options.map((opt, i) => (
@@ -297,10 +297,10 @@ export default function ServiceQuiz({ className }: { className?: string }) {
                         key={opt.label}
                         type="button"
                         onClick={() => choose(i)}
-                        className={`w-full rounded-2xl border px-5 py-4 text-left font-medium transition-colors ${
+                        className={`w-full rounded-xl border px-5 py-4 text-left transition-colors ${
                           answers[step] === i
-                            ? "border-teal-400 bg-teal-50 text-teal-800"
-                            : "border-slate-200 text-slate-700 hover:border-teal-300 hover:bg-teal-50"
+                            ? "border-clay bg-clay-soft text-clay-dark"
+                            : "border-line bg-paper text-ink hover:border-clay/60 hover:bg-clay-soft/40"
                         }`}
                       >
                         {opt.label}
@@ -311,7 +311,7 @@ export default function ServiceQuiz({ className }: { className?: string }) {
                     <button
                       type="button"
                       onClick={back}
-                      className="mt-6 text-sm font-medium text-slate-500 hover:text-teal-600"
+                      className="mt-6 text-sm text-muted hover:text-clay"
                     >
                       ← 上一題
                     </button>
@@ -319,15 +319,15 @@ export default function ServiceQuiz({ className }: { className?: string }) {
                 </>
               ) : (
                 <>
-                  <h3 className="text-xl font-bold text-slate-800">建議的服務優先順序</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-500">
+                  <h3 className="font-serif text-xl font-bold text-ink">建議的服務優先順序</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted">
                     依照您的回答，從最需要的服務開始排列。實際可使用的服務與補助，需由照顧管理專員到府評估後決定。
                   </p>
 
                   {/* 圖例 */}
                   <div className="mt-4 flex flex-wrap gap-2 text-xs">
                     {tiers.map((t) => (
-                      <span key={t.label} className={`rounded-full px-2.5 py-1 font-medium ${t.badge}`}>
+                      <span key={t.label} className={`rounded px-2.5 py-1 font-medium ${t.badge}`}>
                         {t.label}
                       </span>
                     ))}
@@ -338,24 +338,24 @@ export default function ServiceQuiz({ className }: { className?: string }) {
                       const s = serviceInfo[r.key];
                       const tier = tierOf(r.score);
                       return (
-                        <li key={r.key} className={`flex gap-4 rounded-2xl border p-4 ${tier.ring}`}>
+                        <li key={r.key} className={`flex gap-4 rounded-xl border p-4 ${tier.ring}`}>
                           <div className="flex shrink-0 flex-col items-center gap-2">
-                            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-sm font-bold text-slate-700 shadow-sm">
+                            <span className="font-serif text-sm font-bold text-muted">
                               {i + 1}
                             </span>
-                            <span className="text-2xl">{s.icon}</span>
+                            <span className={`flex h-10 w-10 items-center justify-center rounded-lg font-serif text-lg font-bold ${tier.mark}`}>{s.icon}</span>
                           </div>
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <p className="font-semibold text-slate-800">{s.title}</p>
-                              <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${tier.badge}`}>
+                              <p className="font-serif font-bold text-ink">{s.title}</p>
+                              <span className={`rounded px-2 py-0.5 text-xs font-medium ${tier.badge}`}>
                                 {tier.label}
                               </span>
                             </div>
-                            <p className="mt-1 text-sm leading-6 text-slate-600">{s.desc}</p>
+                            <p className="mt-1 text-sm leading-6 text-ink-soft">{s.desc}</p>
                             {r.reasons.length > 0 && (
-                              <p className="mt-2 text-xs leading-5 text-slate-500">
-                                <span className="font-medium text-slate-600">推薦原因：</span>
+                              <p className="mt-2 text-xs leading-5 text-muted">
+                                <span className="font-medium text-ink-soft">推薦原因：</span>
                                 {r.reasons.join("、")}
                               </p>
                             )}
@@ -366,14 +366,14 @@ export default function ServiceQuiz({ className }: { className?: string }) {
                   </ol>
 
                   {/* 查詢住家附近資源 */}
-                  <div className="mt-6 rounded-2xl border border-sky-100 bg-sky-50 p-5">
-                    <p className="flex items-center gap-2 font-semibold text-sky-900">
-                      <span className="text-xl">📍</span>查詢住家附近可以使用的服務
+                  <div className="mt-6 rounded-xl border border-sage/30 bg-sage-soft/60 p-5">
+                    <p className="font-serif font-bold text-ink">
+                      查詢住家附近可以使用的服務
                     </p>
-                    <p className="mt-2 text-sm leading-6 text-sky-800">
+                    <p className="mt-2 text-sm leading-6 text-ink-soft">
                       衛福部「長照服務資源地圖」可以依您居住的地點，找到附近提供服務的單位與聯絡方式。
                     </p>
-                    <ol className="mt-3 space-y-1 text-sm leading-6 text-sky-900">
+                    <ol className="mt-3 space-y-1 text-sm leading-6 text-ink">
                       <li>1. 開啟長照服務資源地圖</li>
                       <li>2. 輸入住家地址，或使用目前位置</li>
                       <li>
@@ -390,26 +390,26 @@ export default function ServiceQuiz({ className }: { className?: string }) {
                       href={LTC_MAP_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 flex w-full items-center justify-center gap-1 rounded-full bg-sky-600 px-6 py-2.5 font-semibold text-white hover:bg-sky-700"
+                      className="mt-4 flex w-full items-center justify-center gap-1 rounded-lg bg-sage px-6 py-3 font-medium text-cream hover:bg-ink"
                     >
                       開啟長照服務資源地圖 ↗
                     </a>
                   </div>
 
-                  <div className="mt-4 rounded-2xl bg-teal-50 p-5 text-center">
-                    <p className="font-semibold text-teal-800">下一步：撥打長照專線 1966</p>
-                    <p className="mt-1 text-sm text-teal-700">申請到府評估，前 5 分鐘免付費</p>
+                  <div className="mt-4 rounded-xl bg-clay-soft/70 p-5 text-center">
+                    <p className="font-serif font-bold text-ink">下一步：撥打長照專線 1966</p>
+                    <p className="mt-1 text-sm text-ink-soft">申請到府評估，前 5 分鐘免付費</p>
                     <div className="mt-4 flex flex-col justify-center gap-3 sm:flex-row">
                       <a
                         href="tel:1966"
-                        className="rounded-full bg-teal-600 px-6 py-2.5 font-semibold text-white hover:bg-teal-700"
+                        className="rounded-lg bg-clay px-6 py-3 font-medium text-cream hover:bg-clay-dark"
                       >
                         撥打 1966
                       </a>
                       <button
                         type="button"
                         onClick={start}
-                        className="rounded-full border border-teal-200 bg-white px-6 py-2.5 font-semibold text-teal-700 hover:bg-teal-50"
+                        className="rounded-lg border border-clay/40 bg-paper px-6 py-3 font-medium text-clay hover:bg-cream"
                       >
                         重新測驗
                       </button>

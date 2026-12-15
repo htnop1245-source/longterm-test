@@ -1,15 +1,38 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * 大地色系 + 白色
+ * 以白色為底，搭配木頭棕、赭黃、橄欖綠等大地色。
+ * （色票名稱沿用原本的 clay / honey / sage，方便各元件共用）
+ */
+@theme {
+  --color-cream: #ffffff; /* 頁面底色：白 */
+  --color-paper: #ffffff; /* 卡片底色：白 */
+  --color-sand: #f5efe6; /* 區塊交替底色：亞麻米 */
+  --color-line: #e5dacb; /* 邊框：淺沙色 */
+
+  --color-ink: #3b2f26; /* 標題文字：深木色 */
+  --color-ink-soft: #5a4b40; /* 內文：咖啡色 */
+  --color-muted: #75655a; /* 次要說明文字 */
+
+  --color-clay: #8a5a3b; /* 主色：木頭棕 */
+  --color-clay-dark: #6b4329;
+  --color-clay-soft: #f3e6da;
+
+  --color-honey: #a67838; /* 點綴：赭黃 */
+  --color-honey-dark: #75531f;
+  --color-honey-soft: #f6ecdc;
+
+  --color-sage: #5f6b3a; /* 點綴：橄欖綠 */
+  --color-sage-soft: #ebeedd;
+
+  --color-rose: #9a4c3c; /* 重度標示：磚紅 */
+  --color-rose-soft: #f4e2dc;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-noto-sans-tc), "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-serif: var(--font-noto-serif-tc), "Songti TC", "PMingLiU", serif;
 }
 
 html {
@@ -17,8 +40,12 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), "PingFang TC", "Microsoft JhengHei",
-    "Noto Sans TC", sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink-soft);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-honey-soft);
+  color: var(--color-ink);
 }
