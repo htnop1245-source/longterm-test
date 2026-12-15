@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LTC_MAP_URL, navItems } from "./nav";
 
 const resources = [
@@ -16,7 +17,7 @@ export default function Footer() {
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-teal-500 text-sm text-white">
               長
             </span>
-            長照 3.0 服務介紹
+            長照計畫3.0報你知
           </div>
           <p className="mt-4 max-w-sm text-sm leading-6 text-slate-500">
             整理長期照顧十年計畫 3.0（2026–2035）的服務項目與申請方式，
@@ -30,9 +31,9 @@ export default function Footer() {
           <ul className="mt-4 space-y-2 text-sm">
             {navItems.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="text-slate-500 transition-colors hover:text-teal-600">
+                <Link href={item.href} className="text-slate-500 transition-colors hover:text-teal-600">
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -68,7 +69,7 @@ export default function Footer() {
       <div className="border-t border-slate-200">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-6 text-xs leading-5 text-slate-400 md:flex-row md:justify-between">
           <p>本網站為練習網站，內容整理自公開資訊，實際補助額度與申請規定請以衛生福利部公告為準。</p>
-          <p className="shrink-0">© 2026 長照 3.0 服務介紹</p>
+          <p className="shrink-0">© 2026 長照計畫3.0報你知</p>
         </div>
       </div>
     </footer>

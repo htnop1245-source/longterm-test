@@ -1,4 +1,6 @@
+import Link from "next/link";
 import ServiceQuiz from "@/components/ServiceQuiz";
+import { faqs } from "@/components/faqs";
 import { LTC_MAP_URL } from "@/components/nav";
 
 const services = [
@@ -40,31 +42,93 @@ const services = [
   },
 ];
 
-const updates = [
+/** 長照收費，資料來源：https://1966.gov.tw/LTC/cp-6533-70777-207.html */
+const copayTypes = [
   {
-    date: "2025 年 9 月 1 日起",
-    items: [
-      "聘僱外籍看護工的家庭也能使用社區式服務",
-      "擴大社區交通接送的範圍與額度",
-      "提高營養照護的次數與額度",
-      "調整居家喘息服務內容",
-    ],
+    type: "第一類",
+    who: "低收入戶",
+    rate: "0%",
+    note: "政府全額補助",
+    style: "border-teal-200 bg-teal-50 text-teal-800",
   },
   {
-    date: "2026 年 1 月 1 日起",
-    items: [
-      "長照十年計畫 3.0 正式上路（2026–2035）",
-      "給付對象擴大納入全年齡失智且失能者",
-      "納入符合急性後期整合照護計畫收案條件者",
-    ],
+    type: "第二類",
+    who: "中低收入戶",
+    rate: "5～10%",
+    note: "自付比例",
+    style: "border-sky-200 bg-sky-50 text-sky-800",
   },
   {
-    date: "2026 年 7 月 1 日起",
-    items: [
-      "新增智慧科技輔具租賃額度，每 3 年 6 萬元",
-      "可租賃移位、移動、沐浴排泄、居家照顧床、安全看視等 5 大類輔具",
-    ],
+    type: "第三類",
+    who: "一般戶",
+    rate: "16～30%",
+    note: "自付比例",
+    style: "border-orange-200 bg-orange-50 text-orange-800",
   },
+];
+
+const severityStyle = {
+  輕度: "bg-teal-100 text-teal-700",
+  中度: "bg-amber-100 text-amber-700",
+  重度: "bg-rose-100 text-rose-700",
+} as const;
+
+/** 狀況說明為一般參考，實際等級由照管專員綜合評估核定 */
+const careLimits: {
+  level: number;
+  severity: keyof typeof severityStyle;
+  desc: string;
+  care: string;
+}[] = [
+  {
+    level: 2,
+    severity: "輕度",
+    desc: "吃飯、穿衣、洗澡大多能自己來，但煮飯、打掃、購物、外出等生活事務需要別人幫忙。",
+    care: "10,020 元",
+  },
+  {
+    level: 3,
+    severity: "輕度",
+    desc: "洗澡、穿衣等日常活動有少部分需要協助，家務與外出也需要一些幫忙。",
+    care: "15,460 元",
+  },
+  {
+    level: 4,
+    severity: "中度",
+    desc: "多項日常活動需要協助；或身體大致可以，但有失智症或情緒行為問題，生活事務需要人幫忙。",
+    care: "18,580 元",
+  },
+  {
+    level: 5,
+    severity: "中度",
+    desc: "洗澡、如廁、上下床等大多需要協助，生活中許多事情都要依靠別人。",
+    care: "24,100 元",
+  },
+  {
+    level: 6,
+    severity: "中度",
+    desc: "日常活動與生活事務幾乎都需要協助；或有明顯的情緒行為問題，需要較多看顧。",
+    care: "28,070 元",
+  },
+  {
+    level: 7,
+    severity: "重度",
+    desc: "日常生活幾乎完全依賴他人照顧，或還有特殊照護需求（例如管路、傷口照護）。",
+    care: "32,090 元",
+  },
+  {
+    level: 8,
+    severity: "重度",
+    desc: "完全需要他人照顧，例如長期臥床，並常有特殊照護需求。",
+    care: "36,180 元",
+  },
+];
+
+const transportLimits = [
+  { zone: "第一區", amount: "1,680 元" },
+  { zone: "第二區", amount: "1,840 元" },
+  { zone: "第三區", amount: "2,000 元" },
+  { zone: "第四區", amount: "2,400 元" },
 ];
 
 const eligibility = [
@@ -95,13 +159,17 @@ export default function Home() {
               2026 – 2035
             </p>
             <h1 className="text-4xl font-bold leading-tight text-slate-800 md:text-5xl">
-              長期照顧十年計畫 <span className="text-teal-600">3.0</span>
+              1分鐘讓你了解長照<span className="text-teal-600">3.0</span>
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-              讓長輩在熟悉的家與社區安心生活，也讓照顧者不再孤單。
-              從居家照顧、交通接送、輔具到喘息服務，一通電話就能開始。
-            </p>
-            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <p className="mx-auto mt-6 max-w-3xl text-lg font-medium leading-8 text-slate-700">
+              想知道長照3.0是甚麼嗎？
+              <br />
+              想知道家人適合什麼長照服務嗎？
+              <br />
+              擔心長照花很多錢嗎？
+              <br />
+              這裡簡單告訴你～
+            </p>            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <ServiceQuiz className="w-full rounded-full bg-orange-400 px-8 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-orange-500 sm:w-auto" />
               <a
                 href="#services"
@@ -189,29 +257,176 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 3.0 新制 */}
-        <section id="updates" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
+        {/* 長照收費 */}
+        <section id="fees" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
           <SectionTitle
-            eyebrow="3.0 新制"
-            title="分階段上路的新措施"
-            desc="長照 3.0 的服務調整分階段實施，以下整理目前公布的重點。"
+            eyebrow="長照收費"
+            title="使用長照要花多少錢？"
+            desc="照管專員評估後會核定長照需要等級，政府依等級提供給付額度；在額度內，民眾只需依經濟狀況自付一部分。長照服務不會因為家庭經濟狀況打折，只有自付額度的差別。"
           />
-          <ol className="relative mx-auto mt-12 max-w-3xl border-l-2 border-teal-100">
-            {updates.map((u) => (
-              <li key={u.date} className="mb-10 ml-8 last:mb-0">
-                <span className="absolute -left-[9px] mt-1.5 h-4 w-4 rounded-full border-4 border-white bg-teal-500 shadow" />
-                <h3 className="text-lg font-semibold text-teal-700">{u.date}</h3>
-                <ul className="mt-3 space-y-2">
-                  {u.items.map((item) => (
-                    <li key={item} className="flex gap-2 leading-7 text-slate-600">
-                      <span className="text-teal-500">✓</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </li>
+
+          {/* 自付比例 */}
+          <div className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-3">
+            {copayTypes.map((c) => (
+              <div key={c.type} className={`rounded-2xl border p-6 text-center ${c.style}`}>
+                <p className="text-sm font-medium opacity-80">{c.type}</p>
+                <p className="mt-1 font-semibold">{c.who}</p>
+                <p className="mt-3 text-3xl font-bold">{c.rate}</p>
+                <p className="mt-1 text-sm opacity-80">{c.note}</p>
+              </div>
             ))}
-          </ol>
+          </div>
+
+          {/* 給付額度表 */}
+          <h3 className="mt-16 text-center text-xl font-bold text-slate-800">長照服務給付額度表</h3>
+          <p className="mt-2 text-center text-sm text-slate-500">
+            等級越高，代表需要的照顧越多，可使用的額度也越高
+          </p>
+          <div className="mx-auto mt-6 max-w-5xl overflow-x-auto rounded-2xl border border-slate-200">
+            <table className="w-full min-w-[44rem] text-center">
+              <thead className="bg-teal-50 text-sm text-teal-800">
+                <tr>
+                  <th className="whitespace-nowrap px-4 py-3 font-semibold">長照等級</th>
+                  <th className="px-4 py-3 text-left font-semibold">會有的狀況</th>
+                  <th className="px-4 py-3 font-semibold">照顧及專業服務（每月）</th>
+                  <th className="px-4 py-3 font-semibold">喘息服務（每年）</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700">
+                {careLimits.map((row, i) => (
+                  <tr key={row.level} className="hover:bg-slate-50">
+                    <td className="whitespace-nowrap px-4 py-4">
+                      <p className="font-semibold">第 {row.level} 級</p>
+                      <span
+                        className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-medium ${severityStyle[row.severity]}`}
+                      >
+                        {row.severity}
+                      </span>
+                    </td>
+                    <td className="px-4 py-4 text-left text-sm leading-6 text-slate-600">{row.desc}</td>
+                    <td className="whitespace-nowrap px-4 py-4">{row.care}</td>
+                    {i === 0 && (
+                      <td rowSpan={5} className="border-l border-slate-100 bg-white px-4 py-3 font-semibold text-teal-700">
+                        32,340 元
+                      </td>
+                    )}
+                    {i === 5 && (
+                      <td rowSpan={2} className="border-l border-slate-100 bg-white px-4 py-3 font-semibold text-teal-700">
+                        48,510 元
+                      </td>
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* 不分等級的額度 */}
+          <div className="mx-auto mt-6 grid max-w-4xl gap-4 md:grid-cols-2">
+            <div className="rounded-2xl bg-sky-50 p-6">
+              <p className="flex items-center gap-2 font-semibold text-slate-800">
+                <span className="text-2xl">🚐</span>交通接送（每月）
+              </p>
+              <p className="mt-1 text-sm text-slate-500">各等級相同，依居住地縣市鄉鎮分區</p>
+              <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
+                {transportLimits.map((t) => (
+                  <li key={t.zone} className="flex justify-between rounded-lg bg-white px-3 py-2">
+                    <span className="text-slate-500">{t.zone}</span>
+                    <span className="font-semibold text-slate-800">{t.amount}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl bg-amber-50 p-6">
+              <p className="flex items-center gap-2 font-semibold text-slate-800">
+                <span className="text-2xl">🦽</span>輔具及居家無障礙改善（每 3 年）
+              </p>
+              <p className="mt-1 text-sm text-slate-500">各等級相同</p>
+              <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
+                <li className="flex justify-between rounded-lg bg-white px-3 py-2">
+                  <span className="text-slate-500">第一組</span>
+                  <span className="font-semibold text-slate-800">40,000 元</span>
+                </li>
+                <li className="flex justify-between rounded-lg bg-white px-3 py-2">
+                  <span className="text-slate-500">第二組</span>
+                  <span className="font-semibold text-slate-800">60,000 元</span>
+                </li>
+              </ul>
+              <p className="mt-2 text-xs text-slate-500">（自 2026 年 7 月 1 日起實施）</p>
+            </div>
+          </div>
+
+          {/* 補充說明 */}
+          <ul className="mx-auto mt-8 max-w-4xl space-y-2 text-sm leading-6 text-slate-500">
+            <li>・長照需要等級 2 級以上，才能使用以上長照給付服務。</li>
+            <li>
+              ・各等級的狀況說明僅供參考。實際等級由照管專員到府，綜合評估身體功能、認知、情緒行為與特殊照護需求後核定。
+            </li>
+            <li>
+              ・聘僱外籍看護工的家庭：照顧及專業服務可使用居家服務以外的照顧組合，額度為照顧及專業服務額度的
+              30%；另可申請交通接送、輔具與無障礙環境評估，外籍看護工請假時也可申請喘息服務。
+            </li>
+            <li>
+              ・入住住宿式機構者，另有
+              <a
+                href="https://1966.gov.tw/LTC/cp-6457-69925-207.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mx-1 text-teal-600 hover:underline"
+              >
+                住宿式服務機構使用者補助方案 ↗
+              </a>
+            </li>
+            <li>
+              ・資料來源：
+              <a
+                href="https://1966.gov.tw/LTC/cp-6533-70777-207.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mx-1 text-teal-600 hover:underline"
+              >
+                衛福部長照專區〈申請長照服務〉↗
+              </a>
+              ，實際額度以照管專員評估核定為準。
+            </li>
+          </ul>
+        </section>
+
+        {/* 常見問題預覽 */}
+        <section id="faq" className="scroll-mt-20 bg-slate-50 py-20">
+          <div className="mx-auto max-w-6xl px-6">
+            <SectionTitle
+              eyebrow="常見問題"
+              title="大家最常問的長照問題"
+              desc="申請方式、費用、外籍看護、失智症資格……點選問題查看完整解答。"
+            />
+            <ul className="mx-auto mt-12 max-w-3xl space-y-3">
+              {faqs.map((f) => (
+                <li key={f.q}>
+                  <Link
+                    href="/faq"
+                    className="group flex items-center gap-4 rounded-2xl bg-white px-6 py-4 shadow-sm transition-shadow hover:shadow-md"
+                  >
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-500 text-sm font-bold text-white">
+                      Q
+                    </span>
+                    <span className="flex-1 font-medium text-slate-700 group-hover:text-teal-700">
+                      {f.q}
+                    </span>
+                    <span className="text-teal-500 transition-transform group-hover:translate-x-1">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 text-center">
+              <Link
+                href="/faq"
+                className="inline-block rounded-full border border-teal-200 bg-white px-8 py-3 font-semibold text-teal-700 transition-colors hover:bg-teal-50"
+              >
+                查看全部常見問題
+              </Link>
+            </div>
+          </div>
         </section>
 
         {/* 申請流程 */}

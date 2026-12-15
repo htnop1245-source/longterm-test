@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "長期照顧十年計畫 3.0｜服務項目介紹",
+  title: "長照計畫3.0報你知",
   description: "介紹台灣長照 3.0（2026–2035）的服務項目、新制重點、申請資格與申請流程。",
 };
 
