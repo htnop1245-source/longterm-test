@@ -1,5 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
 import ServiceQuiz from "@/components/ServiceQuiz";
+import photoMealAssist from "@/public/images/ltc/meal-assist.jpg";
+import photoDaycareActivity from "@/public/images/ltc/daycare-activity.jpg";
+import photoDaycareTable from "@/public/images/ltc/daycare-table.jpg";
+import photoDaycareGame from "@/public/images/ltc/daycare-game.jpg";
+import photoMealService from "@/public/images/ltc/meal-service.jpg";
+import photoFamilyCare from "@/public/images/ltc/family-care-walker.jpg";
 import { faqs } from "@/components/faqs";
 import { LTC_MAP_URL } from "@/components/nav";
 
@@ -139,12 +146,27 @@ const steps = [
   { title: "開始服務", desc: "由特約服務單位提供服務，並定期追蹤調整。" },
 ];
 
+/**
+ * 照片來源：衛生福利部長照專區〈照顧服務〉https://1966.gov.tw/LTC/cp-6451-69935-207.html
+ * 依「政府資料開放授權條款－第1版」使用並註明出處；照片保持原圖比例，不裁切、不修改。
+ * 說明文字依原網頁的圖片描述整理。
+ */
+const PHOTO_SOURCE_URL = "https://1966.gov.tw/LTC/cp-6451-69935-207.html";
+
+const dailyPhotos = [
+  { src: photoDaycareActivity, caption: "長輩在日間照顧中心參與團體活動" },
+  { src: photoFamilyCare, caption: "家庭托顧服務：照顧服務員協助長輩使用輔具行走" },
+  { src: photoDaycareGame, caption: "長輩在日間照顧中心參加遊戲" },
+  { src: photoMealService, caption: "長輩在照顧服務中心接受餐飲服務" },
+  { src: photoDaycareTable, caption: "長輩與照顧服務員在日間照顧中心同桌" },
+];
+
 export default function Home() {
   return (
     <main>
       {/* 主視覺 */}
       <section className="border-b border-line">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.4fr_1fr] lg:gap-16 lg:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:px-6 md:py-20 lg:grid-cols-[1fr_1.1fr] lg:gap-14 lg:py-24">
           <div>
             <p className="flex items-center gap-3 text-sm text-clay">
               <span className="h-px w-8 bg-clay/50" />
@@ -178,33 +200,35 @@ export default function Home() {
             </div>
           </div>
 
-          {/* 便條紙：1966 */}
-          <aside className="relative mx-auto w-full max-w-sm rotate-1 rounded-sm bg-paper px-7 pb-7 pt-9 shadow-[0_1px_0_#e6d7c1,0_12px_30px_-12px_rgba(58,42,31,0.25)] lg:max-w-none">
-            <span className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-2 bg-honey-soft/90" aria-hidden />
-            <p className="text-sm text-muted">需要幫忙的時候，先打這支電話</p>
-            <p className="mt-2 font-serif text-6xl font-bold tracking-wide text-clay">1966</p>
-            <p className="mt-2 text-sm text-ink-soft">長照服務專線・前 5 分鐘免付費</p>
-            <div className="my-5 border-t border-dashed border-line" />
-            <p className="text-[15px] leading-7 text-ink-soft">
-              照管專員會到家裡了解長輩的狀況，再和您一起安排合適的照顧服務。
-            </p>
-            <div className="mt-5 flex flex-col gap-2">
+          {/* 照片 + 1966 便條紙 */}
+          <div className="relative lg:pb-10 lg:pl-10">
+            <figure>
+              <Image
+                src={photoMealAssist}
+                alt="照顧服務員協助長輩用餐"
+                sizes="(min-width: 1024px) 560px, 100vw"
+                loading="eager"
+                fetchPriority="high"
+                className="h-auto w-full rounded-lg"
+              />
+              <figcaption className="mt-2 text-xs text-muted lg:text-right">
+                照顧服務員協助長輩用餐（照片：衛福部長照專區）
+              </figcaption>
+            </figure>
+
+            <aside className="relative mx-auto -mt-6 w-[88%] max-w-xs -rotate-1 rounded-sm bg-paper px-6 pb-6 pt-7 shadow-[0_14px_30px_-12px_rgba(59,47,38,0.35)] ring-1 ring-line sm:-mt-10 lg:absolute lg:bottom-0 lg:left-0 lg:mx-0 lg:mt-0 lg:w-64">
+              <span className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rotate-2 bg-honey-soft/90" aria-hidden />
+              <p className="text-sm text-muted">需要幫忙的時候，先打這支電話</p>
+              <p className="mt-1 font-serif text-5xl font-bold tracking-wide text-clay">1966</p>
+              <p className="mt-1 text-sm text-ink-soft">長照服務專線・前 5 分鐘免付費</p>
               <a
                 href="tel:1966"
-                className="rounded-lg bg-ink px-5 py-3 text-center font-medium text-cream transition-colors hover:bg-clay-dark"
+                className="mt-4 block rounded-lg bg-ink px-5 py-2.5 text-center font-medium text-cream transition-colors hover:bg-clay-dark"
               >
                 立即撥打 1966
               </a>
-              <a
-                href={LTC_MAP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="py-2 text-center text-sm text-ink-soft underline decoration-line underline-offset-4 hover:text-clay"
-              >
-                查詢住家附近的服務單位 ↗
-              </a>
-            </div>
-          </aside>
+            </aside>
+          </div>
         </div>
       </section>
 
@@ -271,6 +295,46 @@ export default function Home() {
             </div>
             <ServiceQuiz className="w-full shrink-0 rounded-lg bg-clay px-7 py-3.5 font-medium text-cream transition-colors hover:bg-clay-dark md:w-auto" />
           </div>
+        </div>
+      </section>
+
+      {/* 長照的日常（照片） */}
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 md:py-20">
+          <div className="max-w-2xl">
+            <h2 className="font-serif text-2xl font-bold leading-snug text-ink sm:text-3xl">長照的日常</h2>
+            <p className="mt-3 leading-7">
+              在家裡、在日照中心、在社區，照顧服務員和長輩一起吃飯、活動、練習走路。
+              長照不只是補助，更是每一天的陪伴。
+            </p>
+          </div>
+
+          <div className="mt-8 gap-4 sm:columns-2 md:mt-10 lg:columns-3 lg:gap-5">
+            {dailyPhotos.map((p) => (
+              <figure key={p.caption} className="mb-5 break-inside-avoid">
+                <Image
+                  src={p.src}
+                  alt={p.caption}
+                  sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+                  className="h-auto w-full rounded-lg"
+                />
+                <figcaption className="mt-2 text-sm leading-6 text-muted">{p.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <p className="mt-2 text-xs leading-5 text-muted">
+            照片來源：
+            <a
+              href={PHOTO_SOURCE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mx-1 text-clay underline decoration-clay/30 underline-offset-4 hover:decoration-clay"
+            >
+              衛生福利部長照專區〈照顧服務〉↗
+            </a>
+            ，依政府資料開放授權條款第 1 版使用。
+          </p>
         </div>
       </section>
 
